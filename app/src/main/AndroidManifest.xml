@@ -19,6 +19,16 @@
             </intent-filter>
         </activity>
 
+        <service
+            android:name=".LyricsNotificationListener"
+            android:label="LyricsFloat"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".LyricsWidgetProvider"
             android:exported="true">
@@ -32,26 +42,3 @@
 
     </application>
 </manifest>
-<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-
-package com.lyricsfloat
-
-import android.service.notification.NotificationListenerService
-import android.service.notification.StatusBarNotification
-
-class LyricsNotificationListener : NotificationListenerService() {
-
-    override fun onNotificationPosted(sbn: StatusBarNotification) {
-        val extras = sbn.notification.extras
-
-        val title = extras.getCharSequence("android.title")
-        val artist = extras.getCharSequence("android.text")
-
-        if (title != null && artist != null) {
-            android.util.Log.d(
-                "LyricsFloat",
-                "Now playing: $title - $artist"
-            )
-        }
-    }
-}
